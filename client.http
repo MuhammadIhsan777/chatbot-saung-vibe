@@ -1,0 +1,73 @@
+###
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "testuser@example.com",
+  "password": "password123",
+  "passwordConfirm": "password123"
+}
+
+### Login endpoint
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+
+### Get current user (requires token from login)
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Health check
+GET http://localhost:5000/api/health
+
+###
+### CONVERSATION ENDPOINTS
+###
+
+### Get all conversations for the authenticated user
+GET http://localhost:5000/api/conversations
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Create a new conversation
+POST http://localhost:5000/api/conversations
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "My First Chat"
+}
+
+### Get conversation detail with all messages
+GET http://localhost:5000/api/conversations/1
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get all messages in a conversation
+GET http://localhost:5000/api/conversations/1/messages
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Send a message to a conversation
+POST http://localhost:5000/api/conversations/1/messages
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "content": "Hello, what is your name?"
+}
+
+### Rename a conversation
+PUT http://localhost:5000/api/conversations/1
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Renamed Chat Title"
+}
+
+### Delete a conversation (soft delete)
+DELETE http://localhost:5000/api/conversations/1
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
